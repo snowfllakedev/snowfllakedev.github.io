@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>snowfllakedev — код, который светится в темноте</title>
+  <meta name="description" content="snowfllakedev — сборщик софта из 0x00ef-team. Rust, C#, Python, PowerShell. RustVault, Cortex, Wallflow и другие проекты.">
+  <meta name="author" content="snowfllakedev">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://snowfllakedev.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="snowfllakedev">
+  <meta property="og:url" content="https://snowfllakedev.github.io/">
+  <meta property="og:title" content="snowfllakedev — код, который светится в темноте">
+  <meta property="og:description" content="Сборщик софта из 0x00ef-team. Rust, C#, Python, PowerShell. RustVault, Cortex, Wallflow и другие проекты.">
+  <meta property="og:image" content="https://snowfllakedev.github.io/assets/img/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="snowfllakedev — код, который светится в темноте">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="snowfllakedev — код, который светится в темноте">
+  <meta name="twitter:description" content="Сборщик софта из 0x00ef-team. Rust, C#, Python, PowerShell.">
+  <meta name="twitter:image" content="https://snowfllakedev.github.io/assets/img/og.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "snowfllakedev",
+    "url": "https://snowfllakedev.github.io/",
+    "image": "https://snowfllakedev.github.io/assets/img/og.png",
+    "jobTitle": "Software developer",
+    "sameAs": ["https://github.com/snowfllakedev"],
+    "knowsAbout": ["Rust", "C#", "Python", "PowerShell", "Cryptography", "LLM inference", "Desktop applications"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- ambient background -->
+  <div class="bg-fx" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--a"></div>
+    <div class="bg-glow bg-glow--b"></div>
+    <div class="bg-scan"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="29" fill="#0b0406" stroke="#3b0d13" stroke-width="1.5"/>
+          <path d="M32 32L32 15M32 22.6 28 19.5M32 22.6 36 19.5M32 32 46.7 23.5M40.1 27.3 40.8 22.3M40.1 27.3 44.8 29.2M32 32 46.7 40.5M40.1 36.7 44.8 34.8M40.1 36.7 40.8 41.7M32 32 32 49M32 41.4 36 44.5M32 41.4 28 44.5M32 32 17.3 40.5M23.9 36.7 23.2 41.7M23.9 36.7 19.2 34.8M32 32 17.3 23.5M23.9 27.3 19.2 29.2M23.9 27.3 23.2 22.3" fill="none" stroke="#ff3340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="4.2" fill="#0b0406" stroke="#ff6b72" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-name">snowfllakedev</span>
+        <span class="brand-tag">// 0x00ef</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#projects"><span class="nav-num">01</span>проекты</a>
+        <a href="#stack"><span class="nav-num">02</span>стек</a>
+        <a href="#manifest"><span class="nav-num">03</span>манифест</a>
+        <a href="#contact"><span class="nav-num">04</span>контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--ghost btn--sm header-gh" href="https://github.com/snowfllakedev" target="_blank" rel="noopener">
+          GitHub
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden>
+      <a href="#projects"><span class="nav-num">01</span>проекты</a>
+      <a href="#stack"><span class="nav-num">02</span>стек</a>
+      <a href="#manifest"><span class="nav-num">03</span>манифест</a>
+      <a href="#contact"><span class="nav-num">04</span>контакты</a>
+      <a class="mobile-nav-gh" href="https://github.com/snowfllakedev" target="_blank" rel="noopener">github.com/snowfllakedev <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>[ 0x00EF-TEAM ] // PROFILE.SYS</p>
+          <h1 class="hero-title" id="hero-title" aria-label="Код, который светится в темноте">
+            <span class="line">Код, который</span>
+            <span class="line line--accent" data-text="светится">светится</span>
+            <span class="line">в темноте</span>
+          </h1>
+          <p class="hero-lead">Я <strong>snowfllakedev</strong> — собираю инструменты, которых мне не хватало: низкий уровень, тёмные интерфейсы и предсказуемое поведение.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#projects">
+              смотреть проекты
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/snowfllakedev" target="_blank" rel="noopener">
+              github
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta" aria-label="Стек и локальное время">
+            <span class="hero-stack"><span>Rust</span><span>C#</span><span>Python</span><span>PowerShell</span></span>
+            <span class="hero-clock"><span class="dot" aria-hidden="true"></span>LOCAL // <time id="clock">--:--:--</time></span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="sigil-frame">
+            <span class="bracket bracket--tl"></span>
+            <span class="bracket bracket--tr"></span>
+            <span class="bracket bracket--bl"></span>
+            <span class="bracket bracket--br"></span>
+            <svg class="sigil" viewBox="0 0 400 400" role="presentation">
+              <defs>
+                <radialGradient id="sigGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ff1e2d" stop-opacity=".34"/>
+                  <stop offset=".55" stop-color="#b00016" stop-opacity=".10"/>
+                  <stop offset="1" stop-color="#b00016" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="sigDisc" cx="50%" cy="44%" r="62%">
+                  <stop offset="0" stop-color="#3a060d"/>
+                  <stop offset=".55" stop-color="#120205"/>
+                  <stop offset="1" stop-color="#050102"/>
+                </radialGradient>
+                <linearGradient id="sigRed" gradientUnits="userSpaceOnUse" x1="80" y1="70" x2="320" y2="330">
+                  <stop offset="0" stop-color="#ff7a7a"/>
+                  <stop offset=".45" stop-color="#ff2e3a"/>
+                  <stop offset="1" stop-color="#a30016"/>
+                </linearGradient>
+                <linearGradient id="sigScan" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff2e3a" stop-opacity="0"/>
+                  <stop offset=".5" stop-color="#ff2e3a" stop-opacity=".16"/>
+                  <stop offset="1" stop-color="#ff2e3a" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="sigBlur" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="10"/>
+                </filter>
+                <filter id="sigBlurSm" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="4"/>
+                </filter>
+                <clipPath id="sigClip"><circle cx="200" cy="200" r="150"/></clipPath>
+              </defs>
+
+              <circle cx="200" cy="200" r="194" fill="url(#sigGlow)"/>
+              <circle cx="200" cy="200" r="188" fill="none" stroke="#ff2e3a" stroke-opacity=".16"/>
+              <g stroke="#ff3340" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round">
+                <path d="M200 8v14M200 378v14M8 200h14M378 200h14"/>
+                <path d="M64 64l9 9M327 327l9 9M336 64l-9 9M73 327l-9 9" stroke-opacity=".55"/>
+              </g>
+
+              <g class="sigil-arc">
+                <circle cx="200" cy="200" r="180" fill="none" stroke="url(#sigRed)" stroke-width="3" stroke-linecap="round" stroke-dasharray="150 981"/>
+              </g>
+              <g class="sigil-ring">
+                <circle cx="200" cy="200" r="166" fill="none" stroke="url(#sigRed)" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
+              </g>
+
+              <circle cx="200" cy="200" r="150" fill="url(#sigDisc)" stroke="url(#sigRed)" stroke-width="2.4"/>
+              <circle cx="200" cy="200" r="139" fill="none" stroke="#ff2e3a" stroke-opacity=".18" stroke-width="1.4"/>
+
+              <ellipse cx="200" cy="190" rx="84" ry="78" fill="#ff1e2d" opacity=".28" filter="url(#sigBlur)"/>
+
+              <g class="sigil-flake">
+                <path d="M200 200L200.0 82.0M200.0 138.6L174.9 119.0M200.0 138.6L225.1 119.0M200.0 108.0L185.1 96.3M200.0 108.0L214.9 96.3M200 200L302.2 141.0M253.1 169.3L257.6 137.8M253.1 169.3L282.7 181.3M279.7 154.0L282.3 135.3M279.7 154.0L297.2 161.1M200 200L302.2 259.0M253.1 230.7L282.7 218.7M253.1 230.7L257.6 262.2M279.7 246.0L297.2 238.9M279.7 246.0L282.3 264.7M200 200L200.0 318.0M200.0 261.4L225.1 281.0M200.0 261.4L174.9 281.0M200.0 292.0L214.9 303.7M200.0 292.0L185.1 303.7M200 200L97.8 259.0M146.9 230.7L142.4 262.2M146.9 230.7L117.3 218.7M120.3 246.0L117.7 264.7M120.3 246.0L102.8 238.9M200 200L97.8 141.0M146.9 169.3L117.3 181.3M146.9 169.3L142.4 137.8M120.3 154.0L102.8 161.1M120.3 154.0L117.7 135.3" fill="none" stroke="#ff2e3a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".5" filter="url(#sigBlurSm)"/>
+                <path d="M200 200L200.0 82.0M200.0 138.6L174.9 119.0M200.0 138.6L225.1 119.0M200.0 108.0L185.1 96.3M200.0 108.0L214.9 96.3M200 200L302.2 141.0M253.1 169.3L257.6 137.8M253.1 169.3L282.7 181.3M279.7 154.0L282.3 135.3M279.7 154.0L297.2 161.1M200 200L302.2 259.0M253.1 230.7L282.7 218.7M253.1 230.7L257.6 262.2M279.7 246.0L297.2 238.9M279.7 246.0L282.3 264.7M200 200L200.0 318.0M200.0 261.4L225.1 281.0M200.0 261.4L174.9 281.0M200.0 292.0L214.9 303.7M200.0 292.0L185.1 303.7M200 200L97.8 259.0M146.9 230.7L142.4 262.2M146.9 230.7L117.3 218.7M120.3 246.0L117.7 264.7M120.3 246.0L102.8 238.9M200 200L97.8 141.0M146.9 169.3L117.3 181.3M146.9 169.3L142.4 137.8M120.3 154.0L102.8 161.1M120.3 154.0L117.7 135.3" fill="none" stroke="url(#sigRed)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <g fill="#ffe3e3">
+                  <circle cx="200" cy="82" r="4"/><circle cx="302.2" cy="141" r="4"/><circle cx="302.2" cy="259" r="4"/>
+                  <circle cx="200" cy="318" r="4"/><circle cx="97.8" cy="259" r="4"/><circle cx="97.8" cy="141" r="4"/>
+                </g>
+                <circle cx="200" cy="200" r="17" fill="#0b0204" stroke="#ff4b57" stroke-width="4.4"/>
+                <circle cx="200" cy="200" r="6" fill="#ff2e3a"/>
+              </g>
+
+              <g clip-path="url(#sigClip)">
+                <rect class="sigil-scan" x="40" y="0" width="320" height="80" fill="url(#sigScan)"/>
+              </g>
+            </svg>
+            <span class="hud hud--tl">SIGIL_01</span>
+            <span class="hud hud--tr"><i class="dot"></i>ONLINE</span>
+            <span class="hud hud--bl">EST. 2026</span>
+            <span class="hud hud--br">0x00EF-TEAM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>Rust</span><i class="ticker-star"></i>
+            <span>C#</span><i class="ticker-star"></i>
+            <span>Python</span><i class="ticker-star"></i>
+            <span>PowerShell</span><i class="ticker-star"></i>
+            <span>egui</span><i class="ticker-star"></i>
+            <span>LLM from scratch</span><i class="ticker-star"></i>
+            <span>Live wallpapers</span><i class="ticker-star"></i>
+            <span>CLI</span><i class="ticker-star"></i>
+            <span>Offline-first</span><i class="ticker-star"></i>
+            <span>Open source</span><i class="ticker-star"></i>
+            <span>Агенты</span><i class="ticker-star"></i>
+            <span>0x00ef-team</span><i class="ticker-star"></i>
+          </div>
+          <div class="ticker-group">
+            <span>Rust</span><i class="ticker-star"></i>
+            <span>C#</span><i class="ticker-star"></i>
+            <span>Python</span><i class="ticker-star"></i>
+            <span>PowerShell</span><i class="ticker-star"></i>
+            <span>egui</span><i class="ticker-star"></i>
+            <span>LLM from scratch</span><i class="ticker-star"></i>
+            <span>Live wallpapers</span><i class="ticker-star"></i>
+            <span>CLI</span><i class="ticker-star"></i>
+            <span>Offline-first</span><i class="ticker-star"></i>
+            <span>Open source</span><i class="ticker-star"></i>
+            <span>Агенты</span><i class="ticker-star"></i>
+            <span>0x00ef-team</span><i class="ticker-star"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= PROJECTS -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="projects-title">проекты</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-note">// 7 сборок</span>
+        </header>
+
+        <div class="projects-grid">
+          <a class="card card--featured reveal" href="https://github.com/snowfllakedev/rustvault" target="_blank" rel="noopener">
+            <div class="card-main">
+              <div class="card-top">
+                <span class="card-num">01 <span class="card-flag">// featured</span></span>
+                <span class="card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <h3 class="card-title">RustVault</h3>
+              <p class="card-desc">Локальный офлайн-менеджер паролей: Rust + egui, шифрование Argon2id и XChaCha20-Poly1305, авто-блокировка и очистка буфера обмена.</p>
+              <ul class="tags" aria-label="Стек">
+                <li>Rust</li><li>egui</li><li>Argon2id</li><li>XChaCha20-Poly1305</li>
+              </ul>
+            </div>
+            <div class="card-aside">
+              <ul class="feature-list">
+                <li><span>01</span>полностью офлайн, без облака и телеметрии</li>
+                <li><span>02</span>хранилище с атомарной записью и резервной копией</li>
+                <li><span>03</span>авто-блокировка и автоочистка буфера обмена</li>
+              </ul>
+              <p class="card-meta">snowfllakedev/rustvault <span>·</span> v0.1.0 <span>·</span> MIT</p>
+            </div>
+          </a>
+
+          <a class="card reveal" href="https://github.com/0x00ef-team/cortex-llm" target="_blank" rel="noopener" style="--reveal-delay: 40ms">
+            <div class="card-top">
+              <span class="card-num">02</span>
+              <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3 class="card-title">Cortex LLM</h3>
+            <p class="card-desc">LLM inference engine с нуля на Rust — только std, без ndarray, candle и llama.cpp.</p>
+            <ul class="tags" aria-label="Стек"><li>Rust</li><li>LLM</li></ul>
+            <p class="card-meta">0x00ef-team/cortex-llm</p>
+          </a>
+
+          <a class="card reveal" href="https://github.com/0x00ef-team/cortex-train" target="_blank" rel="noopener" style="--reveal-delay: 80ms">
+            <div class="card-top">
+              <span class="card-num">03</span>
+              <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3 class="card-title">Cortex Train</h3>
+            <p class="card-desc">Обучение нейросетей с автоградом на Rust: general-purpose тренировка моделей с нуля.</p>
+            <ul class="tags" aria-label="Стек"><li>Rust</li><li>autograd</li></ul>
+            <p class="card-meta">0x00ef-team/cortex-train</p>
+          </a>
+
+          <a class="card reveal" href="https://github.com/0x00ef-team/Wallflow" target="_blank" rel="noopener" style="--reveal-delay: 120ms">
+            <div class="card-top">
+              <span class="card-num">04</span>
+              <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3 class="card-title">Wallflow</h3>
+            <p class="card-desc">Бесплатный движок живых обоев для Windows и Linux.</p>
+            <ul class="tags" aria-label="Стек"><li>C#</li><li>Desktop</li><li>Windows</li><li>Linux</li></ul>
+            <p class="card-meta">0x00ef-team/Wallflow</p>
+          </a>
+
+          <a class="card reveal" href="https://github.com/0x00ef-team/netwatch" target="_blank" rel="noopener" style="--reveal-delay: 160ms">
+            <div class="card-top">
+              <span class="card-num">05</span>
+              <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3 class="card-title">netwatch</h3>
+            <p class="card-desc">CLI на Python: показывает, с какими IP и доменами соединяется каждый процесс.</p>
+            <ul class="tags" aria-label="Стек"><li>Python</li><li>CLI</li><li>psutil</li></ul>
+            <p class="card-meta">0x00ef-team/netwatch</p>
+          </a>
+
+          <a class="card reveal" href="https://github.com/snowfllakedev/tg-bot-client" target="_blank" rel="noopener" style="--reveal-delay: 200ms">
+            <div class="card-top">
+              <span class="card-num">06</span>
+              <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3 class="card-title">tg-bot-client</h3>
+            <p class="card-desc">Привязка Telegram-бота к терминалу на ПК: бот работает там, где тебе удобно.</p>
+            <ul class="tags" aria-label="Стек"><li>PowerShell</li><li>Telegram</li></ul>
+            <p class="card-meta">snowfllakedev/tg-bot-client</p>
+          </a>
+
+          <a class="card reveal" href="https://github.com/0x00ef-team/anti-slop" target="_blank" rel="noopener" style="--reveal-delay: 240ms">
+            <div class="card-top">
+              <span class="card-num">07</span>
+              <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3 class="card-title">anti-slop</h3>
+            <p class="card-desc">Скилл для кодовых агентов: убирает ИИ-слоп из текста, кода и UI.</p>
+            <ul class="tags" aria-label="Стек"><li>OpenCode</li><li>Claude Code</li><li>Codex</li></ul>
+            <p class="card-meta">0x00ef-team/anti-slop</p>
+          </a>
+        </div>
+
+        <p class="section-foot reveal">
+          <a class="text-link" href="https://github.com/snowfllakedev?tab=repositories" target="_blank" rel="noopener">
+            все репозитории на GitHub
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ STACK -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="stack-title">стек</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-note">// ежедневные инструменты</span>
+        </header>
+
+        <div class="stack-layout">
+          <div class="stack-copy reveal">
+            <p>Инструменты, в которых живу каждый день: от низкого уровня и криптографии до десктопа и агентов.</p>
+            <p class="stack-stamp"><span class="dot" aria-hidden="true"></span>без магии и лишних слоёв</p>
+          </div>
+
+          <div class="stack-list">
+            <div class="stack-row reveal">
+              <h3 class="stack-label">языки</h3>
+              <ul class="stack-items">
+                <li>Rust</li><li>C#</li><li>Python</li><li>PowerShell</li><li>Bash</li>
+              </ul>
+            </div>
+            <div class="stack-row reveal" style="--reveal-delay: 60ms">
+              <h3 class="stack-label">инструменты</h3>
+              <ul class="stack-items">
+                <li>Git</li><li>GitHub Actions</li><li>egui</li><li>CLI</li><li>Linux</li><li>Windows</li>
+              </ul>
+            </div>
+            <div class="stack-row reveal" style="--reveal-delay: 120ms">
+              <h3 class="stack-label">темы</h3>
+              <ul class="stack-items">
+                <li>low-level</li><li>криптография</li><li>LLM inference</li><li>десктоп</li><li>агенты</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= MANIFEST -->
+    <section class="section" id="manifest" aria-labelledby="manifest-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="manifest-title">манифест</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-note">// во что я верю</span>
+        </header>
+
+        <blockquote class="manifest reveal">
+          <p>Собираю инструменты, которых мне не хватало: <em>без лишних слоёв</em>, с тёмным интерфейсом и <em>предсказуемым поведением</em>.</p>
+        </blockquote>
+
+        <div class="principles">
+          <article class="principle reveal">
+            <span class="principle-num">01</span>
+            <h3>Низкий уровень</h3>
+            <p>Понимать, что происходит под капотом, вместо того чтобы прятать это за зависимостями.</p>
+          </article>
+          <article class="principle reveal" style="--reveal-delay: 80ms">
+            <span class="principle-num">02</span>
+            <h3>Тьма и красный</h3>
+            <p>Интерфейс не должен кричать. Достаточно одного акцента, который светится.</p>
+          </article>
+          <article class="principle reveal" style="--reveal-delay: 160ms">
+            <span class="principle-num">03</span>
+            <h3>Просто работает</h3>
+            <p>Меньше слоёв, меньше магии, больше предсказуемости. Работает — значит, готово.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== CONTACT -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="contact-title">контакты</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-note">// на связи</span>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+            <p class="contact-title">Есть идея<br>или проект?</p>
+            <p class="contact-lead">Пиши в GitHub — issue, PR или обсуждение. Открыт к коллаборациям, замечаниям и странным идеям.</p>
+            <div class="contact-actions">
+              <a class="btn btn--primary" href="https://github.com/snowfllakedev" target="_blank" rel="noopener">
+                написать в github
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/0x00ef-team" target="_blank" rel="noopener">
+                0x00ef-team
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="terminal reveal" style="--reveal-delay: 80ms">
+            <div class="terminal-bar">
+              <span class="tdot" aria-hidden="true"></span><span class="tdot" aria-hidden="true"></span><span class="tdot" aria-hidden="true"></span>
+              <span class="terminal-title">snowfllakedev@github: ~/contact</span>
+              <span class="terminal-session">SESSION 01</span>
+            </div>
+            <div class="terminal-body">
+              <div class="tline"><span class="t-prompt">$</span><span>./contact --now</span></div>
+              <div class="tline tline--status"><span class="t-dot" aria-hidden="true"></span><span class="t-hot">ONLINE</span><span class="t-muted">открыт к идеям, коллаборациям и PR</span></div>
+              <div class="tline tline--gap"><span class="t-prompt">$</span><span>cat channels.txt</span></div>
+              <div class="tline tline--row"><span class="t-key">github</span><span class="t-arrow" aria-hidden="true">→</span><a href="https://github.com/snowfllakedev" target="_blank" rel="noopener">github.com/snowfllakedev</a></div>
+              <div class="tline tline--row"><span class="t-key">org</span><span class="t-arrow" aria-hidden="true">→</span><a href="https://github.com/0x00ef-team" target="_blank" rel="noopener">github.com/0x00ef-team</a></div>
+              <div class="tline tline--row"><span class="t-key">source</span><span class="t-arrow" aria-hidden="true">→</span><a href="https://github.com/snowfllakedev/snowfllakedev.github.io" target="_blank" rel="noopener">snowfllakedev.github.io</a></div>
+              <div class="tline tline--prompt"><span class="t-prompt">$</span><span class="t-cursor" aria-hidden="true"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand--footer" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="29" fill="#0b0406" stroke="#3b0d13" stroke-width="1.5"/>
+          <path d="M32 32L32 15M32 22.6 28 19.5M32 22.6 36 19.5M32 32 46.7 23.5M40.1 27.3 40.8 22.3M40.1 27.3 44.8 29.2M32 32 46.7 40.5M40.1 36.7 44.8 34.8M40.1 36.7 40.8 41.7M32 32 32 49M32 41.4 36 44.5M32 41.4 28 44.5M32 32 17.3 40.5M23.9 36.7 23.2 41.7M23.9 36.7 19.2 34.8M32 32 17.3 23.5M23.9 27.3 19.2 29.2M23.9 27.3 23.2 22.3" fill="none" stroke="#ff3340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="4.2" fill="#0b0406" stroke="#ff6b72" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-name">snowfllakedev</span>
+      </a>
+      <p class="footer-quote">// build in the dark. ship in the red.</p>
+      <nav class="footer-links" aria-label="Ссылки">
+        <a href="https://github.com/snowfllakedev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/0x00ef-team" target="_blank" rel="noopener">0x00ef-team</a>
+        <a href="https://github.com/snowfllakedev/rustvault" target="_blank" rel="noopener">RustVault</a>
+        <a href="#top">наверх ↑</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> snowfllakedev</span>
+      <span>сделано в темноте · светится в браузере</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
